@@ -1,5 +1,30 @@
 # Changelog
 
+## 4.39.16 (Dec 10, 2026)
+
+### New Interfaces
+- Added `estimatedAgentJoinAt` and `firstAgentAssignedAt` to `ConversationHandoff`, which hold the estimated agent join time and the first agent assignment time of a Desk handoff
+- Added `ConversationAssignedAgent` and `assignedAgent` to `ConversationHandoff`, which returns the human agent currently assigned to the conversation
+- Added `ConversationSendbirdDesk` and `sendbirdDesk` to `ConversationHandoff`, which holds the estimated wait messages set on the Desk dashboard
+
+### Bug Fixes
+- Fixed `BaseChannel.sendFileMessages(params:progressHandler:sentMessageHandler:completionHandler:)` sometimes not calling `completionHandler` when the completion handler queue is a concurrent queue
+- Fixed `SendbirdChat.sendUserMessage(channelType:channelURL:params:completionHandler:)` calling `completionHandler` off the completion handler queue
+- Fixed crashes from a `suggested_replies` value that is not a list, from copying `GroupChannelCreateParams` for a private channel, and from a message params `payload` key that matches an SDK key with a different type
+- Fixed a crash when the message list changed while a message collection checked whether an event message belongs in view
+- Fixed crashes from very large query limits, `created_at` overflow, and invalid sync call limits
+- Fixed an issue where a failed local database transaction could leave a partial write, and where reaction, poll, and thread info updates could overwrite newer data
+- Fixed an issue where deleted messages and channels could come back through a late changelog
+- Fixed an issue where a previous session's late message writes were saved after logout, and where data of a different user was left in the local cache
+- Stopped huge-gap filling after a collection is disposed, and dropped late gap-check callbacks
+- Fixed the connection-state queue waiting on the database while pending messages were converted during connecting and reconnecting
+- Fixed rare crashes when copying or decoding malformed data, when a dictionary that cannot be written as JSON was decoded, and when the session key was cleared during a failed connect
+
+### Improvements
+- `GroupChannelCreateParams` now decodes JSON without `is_discoverable`
+- Capped stores that could grow without limit, deleted temporary upload files, and checked limits received from the server
+- Updated `SendbirdAuth` to 1.2.4
+
 ## 4.39.15 (Nov 19, 2026)
 
 ### Bug Fixes

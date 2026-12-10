@@ -13,13 +13,13 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/sendbird/sendbird-auth-ios.git", .exact("1.2.3"))
+        .package(url: "https://github.com/sendbird/sendbird-auth-ios.git", .exact("1.2.4"))
     ],
     targets: [
         .binaryTarget(
             name: "SendbirdChatSDK",
-            url: "https://github.com/sendbird/sendbird-chat-sdk-ios/releases/download/4.39.15/SendbirdChatSDK.xcframework.zip",
-            checksum: "3bb4ef131f0828dac01a12ef576e5b7d5cb9861b17dd0e4ad8049bec5e5b3dab"
+            url: "https://github.com/sendbird/sendbird-chat-sdk-ios/releases/download/4.39.16/SendbirdChatSDK.xcframework.zip",
+            checksum: "ffe64cf5a011498abfe4da60f224fa5d604c6c86f0818a8f805bc7f891d9e1dc"
         ),
         .target(
             name: "SendbirdChatSDKWrapper",

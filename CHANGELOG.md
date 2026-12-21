@@ -1,5 +1,10 @@
 # Changelog
 
+## 4.39.17 (Dec 21, 2026)
+
+### Bug Fixes
+- Fixed an issue where the local cache could remove cached messages or return incorrect results for certain values
+
 ## 4.39.16 (Dec 10, 2026)
 
 ### New Interfaces

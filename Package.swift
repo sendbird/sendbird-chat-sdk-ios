@@ -18,8 +18,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "SendbirdChatSDK",
-            url: "https://github.com/sendbird/sendbird-chat-sdk-ios/releases/download/4.39.16/SendbirdChatSDK.xcframework.zip",
-            checksum: "ffe64cf5a011498abfe4da60f224fa5d604c6c86f0818a8f805bc7f891d9e1dc"
+            url: "https://github.com/sendbird/sendbird-chat-sdk-ios/releases/download/4.39.17/SendbirdChatSDK.xcframework.zip",
+            checksum: "ca9fdc1816e65b767555ba271974f60f8f6ecb4ef6265aeb650da8ddcbbaeeb0"
         ),
         .target(
             name: "SendbirdChatSDKWrapper",
